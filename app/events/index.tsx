@@ -13,6 +13,10 @@ import { useEvents } from '../../src/hooks/useEvents';
 import { useSavedIds } from '../../src/hooks/useSavedIds';
 import { EventRow } from '../../src/components/EventRow';
 
+function openEvent(id: number) {
+  router.push(`/events/${id}`);
+}
+
 export default function EventsScreen() {
   const { data, isPending, isError, error, refetch, isRefetching } = useEvents();
   const { savedIds, toggleSaved } = useSavedIds();
@@ -62,9 +66,9 @@ export default function EventsScreen() {
         renderItem={({ item }) => (
           <EventRow
             event={item}
-            isSaved={savedIds.includes(item.id)}
-            onPress={() => router.push(`/events/${item.id}`)}
-            onToggleSaved={() => toggleSaved(item.id)}
+            saved={savedIds.includes(item.id)}
+            onOpen={openEvent}
+            onToggleSaved={toggleSaved}
           />
         )}
         refreshing={isRefetching}
